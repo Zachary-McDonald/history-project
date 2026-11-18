@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
 public class player : MonoBehaviour
@@ -196,6 +197,11 @@ public class player : MonoBehaviour
         canRoll = true;
         canMove = true;
         canAttack = true;
+
+
+    }
+    private void faceCurser()
+    {
 
     }
 
