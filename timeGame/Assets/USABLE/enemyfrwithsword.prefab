@@ -121,19 +121,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 934af15712c91fe4283a6763fdfb62aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  player: {fileID: 0}
+  player: {fileID: 6094083453967733843, guid: 36e10d07dbac83b4cacb45fd25830e55, type: 3}
   animator: {fileID: 0}
   chaseRadius: 35
-  attackRadius: 5
+  attackRadius: 8
   attackCooldown: 1.5
   chargeDuration: 0.8
   attackDuration: 0.7
   stationDistance: 8
   weapon: {fileID: 0}
   enemyType: SwordGuy
-  enemySubType: 
+  enemySubType: SwordGuy
   bulletprefab: {fileID: 0}
   firePoint: {fileID: 0}
+  attackPoint: {fileID: 0}
+  damageRadius: 1.75
+  damage: 20
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  dashSpeed: 10
+  dashDuration: 0.2
 --- !u!195 &632337749228542748
 NavMeshAgent:
   m_ObjectHideFlags: 0

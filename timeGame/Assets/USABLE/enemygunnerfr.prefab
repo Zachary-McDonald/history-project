@@ -197,8 +197,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 934af15712c91fe4283a6763fdfb62aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  player: {fileID: 0}
-  animator: {fileID: 1493818947864606223}
+  player: {fileID: 6094083453967733843, guid: 36e10d07dbac83b4cacb45fd25830e55, type: 3}
+  animator: {fileID: 0}
   chaseRadius: 35
   attackRadius: 2
   attackCooldown: 3
@@ -209,7 +209,15 @@ MonoBehaviour:
   enemyType: GunGuy
   enemySubType: 
   bulletprefab: {fileID: 5455855836821907221, guid: 2d7434cec58695f4e94daa6c92e45fd2, type: 3}
-  firePoint: {fileID: 8583292744283494276}
+  firePoint: {fileID: 0}
+  attackPoint: {fileID: 0}
+  damageRadius: 1.5
+  damage: 20
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  dashSpeed: 8
+  dashDuration: 0.15
 --- !u!95 &1493818947864606223
 Animator:
   serializedVersion: 7

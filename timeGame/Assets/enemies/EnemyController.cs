@@ -33,6 +33,17 @@ public class EnemyController : MonoBehaviour
     public GameObject bulletprefab;
     public Transform firePoint;
 
+    public Transform attackPoint;
+    public float damageRadius = 1.5f;
+    public int damage = 20;
+    public LayerMask playerLayer;
+
+    public float dashSpeed = 8f;
+    public float dashDuration = 0.15f;
+
+    private bool isDashing = false;
+
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -188,7 +199,56 @@ public class EnemyController : MonoBehaviour
                 StopMoving();
         }
     }
-    
+    public void DealDamage()
+    {
+        
+        Collider[] hits = Physics.OverlapSphere(
+            attackPoint.position,
+            damageRadius,
+            playerLayer
+        );
+
+        foreach (Collider hit in hits)
+        {
+          
+            playerHealth player = hit.GetComponentInParent<playerHealth>();
+
+            if (player != null)
+            {
+                player.TakeDamage(damage);
+                break;
+            }
+        }
+    }
+    public void Dash()
+    {
+        if (!isDashing)
+            StartCoroutine(DashForward());
+    }
+
+    private IEnumerator DashForward()
+    {
+        isDashing = true;
+        agent.isStopped = true;
+
+        float timer = 0f;
+
+        Vector3 direction = transform.forward;
+        direction.y = 0;
+        direction.Normalize();
+
+        while (timer < dashDuration)
+        {
+            agent.Move(direction * dashSpeed * Time.deltaTime);
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        agent.isStopped = false;
+        isDashing = false;
+    }
+
 
     void FacePlayer()
     {
@@ -216,5 +276,6 @@ public class EnemyController : MonoBehaviour
         GameObject bullet = Instantiate( bulletprefab, firePoint.position,Quaternion.LookRotation(direction));
 
     }
+    
 
 }

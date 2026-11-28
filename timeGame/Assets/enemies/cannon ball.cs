@@ -5,12 +5,14 @@ public class cannonball : MonoBehaviour
 {
     public float force;
     public Rigidbody rb;
+    public int damage = 20;
+
     void Start()
     {
-       
+
         if (rb != null)
         {
-           
+
 
         }
     }
@@ -18,7 +20,7 @@ public class cannonball : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
     public void Shoot(Transform direction)
     {
@@ -28,7 +30,16 @@ public class cannonball : MonoBehaviour
     public IEnumerator death()
     {
         yield return new WaitForSeconds(4);
-        
+
         Destroy(gameObject);
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerHealth player = other.GetComponent<playerHealth>();
+            player.TakeDamage(damage);
+        }
+
     }
 }

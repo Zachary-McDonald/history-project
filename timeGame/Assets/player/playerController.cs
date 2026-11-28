@@ -14,6 +14,7 @@ public class player : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField]
     private Transform playerCamera;
+    public Camera playercamera;
     private InputAction playerMoveAction;
     private InputAction playerRoll;
     private InputAction playerAttack;
@@ -41,6 +42,9 @@ public class player : MonoBehaviour
     private bool canRoll = true;
     private bool canMove = true;
     private bool canAttack = true;
+    public GameObject bulletprefab;
+    public Transform firepoint;
+    public float spreadAngle = 15;
 
 
     private Vector2 playermoveAmount;
@@ -181,6 +185,7 @@ public class player : MonoBehaviour
     {
         if(playerAttack.WasPressedThisFrame() && canAttack)
         {
+            faceCursor();
             Debug.Log("attack");
             animator.SetTrigger("Attacking");
             canRoll = false;
@@ -193,16 +198,51 @@ public class player : MonoBehaviour
     }
     private IEnumerator attackTime()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
+
+        Vector3 direction = transform.forward;
+        direction.y = 0;
+        direction = direction.normalized;
+
+        // Calculate left and right directions
+        Vector3 leftDirection = Quaternion.AngleAxis(-spreadAngle, Vector3.up) * direction;
+        Vector3 rightDirection = Quaternion.AngleAxis(spreadAngle, Vector3.up) * direction;
+
+        // Middle bullet
+        Instantiate(bulletprefab, firepoint.transform.position,
+            Quaternion.LookRotation(direction));
+
+        // Left bullet
+        Instantiate(bulletprefab, firepoint.transform.position,
+            Quaternion.LookRotation(leftDirection));
+
+        // Right bullet
+        Instantiate(bulletprefab, firepoint.transform.position,
+            Quaternion.LookRotation(rightDirection));
+
+        yield return new WaitForSeconds(0.5f);
+
         canRoll = true;
         canMove = true;
         canAttack = true;
-
-
     }
-    private void faceCurser()
-    {
 
+    private void faceCursor()
+    {
+        Ray ray = playercamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Plane groundPlane = new Plane(Vector3.up, transform.position);
+
+        if (groundPlane.Raycast(ray, out float distance))
+        {
+            Vector3 target = ray.GetPoint(distance);
+            Vector3 direction = target - transform.position;
+            direction.y = 0;
+            if(direction.sqrMagnitude > 0.0001f)
+            {
+                transform.rotation = Quaternion.LookRotation(direction);
+            }
+
+        }
     }
 
 
