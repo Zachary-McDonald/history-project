@@ -47,6 +47,10 @@ public class player : MonoBehaviour
     public Transform firepoint;
     public float spreadAngle = 15;
     public HealthBar StaminaBar;
+    public LayerMask EnemyLayer;
+
+    public GameObject muzzleFlash;
+    public Transform muzzlePosition;
 
 
     private Vector2 playermoveAmount;
@@ -155,6 +159,13 @@ public class player : MonoBehaviour
 
         animator.SetBool("rolling", true);
 
+        Physics.IgnoreLayerCollision(
+        LayerMask.NameToLayer("Player"),
+        LayerMask.NameToLayer("Enemy"),
+        true
+    );
+
+
         Vector3 inputDirection = new Vector3(playermoveAmount.x, 0, playermoveAmount.y);
 
         if (inputDirection.magnitude > 0.1f)
@@ -183,7 +194,12 @@ public class player : MonoBehaviour
         }
 
         animator.SetBool("rolling", false);
-        isRolling = false;
+        Physics.IgnoreLayerCollision(
+      LayerMask.NameToLayer("Player"),
+      LayerMask.NameToLayer("Enemy"),
+      false);
+
+      isRolling = false;
 
         // Wait before allowing another roll
         yield return new WaitForSeconds(rollCooldown);
@@ -195,8 +211,9 @@ public class player : MonoBehaviour
         if(playerAttack.WasPressedThisFrame() && canAttack)
         {
             faceCursor();
-            Debug.Log("attack");
+           
             animator.SetTrigger("Attacking");
+            
             canRoll = false;
             canMove = false;
             canAttack = false;
@@ -271,7 +288,8 @@ public class player : MonoBehaviour
         // Calculate left and right directions
         Vector3 leftDirection = Quaternion.AngleAxis(-spreadAngle, Vector3.up) * direction;
         Vector3 rightDirection = Quaternion.AngleAxis(spreadAngle, Vector3.up) * direction;
-
+        GameObject flash = Instantiate(muzzleFlash, muzzlePosition);
+        Destroy(flash, 0.1f);
         // Middle bullet
         Instantiate(bulletprefab, firepoint.transform.position,
             Quaternion.LookRotation(direction));

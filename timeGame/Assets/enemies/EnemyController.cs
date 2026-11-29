@@ -42,6 +42,8 @@ public class EnemyController : MonoBehaviour
     public float dashDuration = 0.15f;
 
     private bool isDashing = false;
+    public GameObject muzzleFlash;
+    public Transform muzzlePosition;
 
 
     void Start()
@@ -274,6 +276,8 @@ public class EnemyController : MonoBehaviour
         direction = direction.normalized;
 
         GameObject bullet = Instantiate( bulletprefab, firePoint.position,Quaternion.LookRotation(direction));
+        GameObject flash = Instantiate(muzzleFlash, muzzlePosition);
+        Destroy(flash, 0.1f);
 
     }
     
