@@ -44,7 +44,7 @@ public class bullet : MonoBehaviour
         else if(!other.CompareTag("Bullet"))
         {
             Destroy(gameObject);
-            
+              
         }
        
         

@@ -17,6 +17,7 @@ public class player : MonoBehaviour
     public Camera playercamera;
     private InputAction playerMoveAction;
     private InputAction playerRoll;
+    private InputAction playerSprint;
     private InputAction playerAttack;
    
 
@@ -45,6 +46,7 @@ public class player : MonoBehaviour
     public GameObject bulletprefab;
     public Transform firepoint;
     public float spreadAngle = 15;
+    public HealthBar StaminaBar;
 
 
     private Vector2 playermoveAmount;
@@ -59,6 +61,11 @@ public class player : MonoBehaviour
         playermoveAmount = playerMoveAction.ReadValue<Vector2>();
         playerMoveAndRotate();
         jump();
+        
+        
+        faceCursor();
+        
+        
         attack();
         verticalVelocity += gravity * Time.deltaTime;
        
@@ -77,6 +84,7 @@ public class player : MonoBehaviour
         playerMoveAction = InputSystem.actions.FindAction("Move");
         playerRoll = InputSystem.actions.FindAction("Jump");
         playerAttack = InputSystem.actions.FindAction("Attack");
+        playerSprint = InputSystem.actions.FindAction("Sprint");
        
     }
     private void OnDisable()
@@ -128,6 +136,7 @@ public class player : MonoBehaviour
             characterController.Move(verticalMove);
         }
     }
+   
     private void jump()
     {
         if (characterController.isGrounded && canRoll && !isRolling)
@@ -191,14 +200,14 @@ public class player : MonoBehaviour
             canRoll = false;
             canMove = false;
             canAttack = false;
-            StartCoroutine(attackTime());
+            //StartCoroutine(attackTime());
             
             
         }
     }
     private IEnumerator attackTime()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.1f);
 
         Vector3 direction = transform.forward;
         direction.y = 0;
@@ -220,7 +229,7 @@ public class player : MonoBehaviour
         Instantiate(bulletprefab, firepoint.transform.position,
             Quaternion.LookRotation(rightDirection));
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.25f);
 
         canRoll = true;
         canMove = true;
@@ -229,21 +238,65 @@ public class player : MonoBehaviour
 
     private void faceCursor()
     {
-        Ray ray = playercamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-        Plane groundPlane = new Plane(Vector3.up, transform.position);
-
-        if (groundPlane.Raycast(ray, out float distance))
+        if(!playerSprint.IsPressed())
         {
-            Vector3 target = ray.GetPoint(distance);
-            Vector3 direction = target - transform.position;
-            direction.y = 0;
-            if(direction.sqrMagnitude > 0.0001f)
-            {
-                transform.rotation = Quaternion.LookRotation(direction);
-            }
+            Ray ray = playercamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Plane groundPlane = new Plane(Vector3.up, transform.position);
 
+            if (groundPlane.Raycast(ray, out float distance))
+            {
+                Vector3 target = ray.GetPoint(distance);
+                Vector3 direction = target - transform.position;
+                direction.y = 0;
+                if (direction.sqrMagnitude > 0.0001f)
+                {
+                    transform.rotation = Quaternion.LookRotation(direction);
+                }
+                
+
+            }
+            walkSpeed = 10;
+        }
+        else
+        {
+            walkSpeed = 15;
         }
     }
+    public void Shoot()
+    {
+        Vector3 direction = transform.forward;
+        direction.y = 0;
+        direction = direction.normalized;
+
+        // Calculate left and right directions
+        Vector3 leftDirection = Quaternion.AngleAxis(-spreadAngle, Vector3.up) * direction;
+        Vector3 rightDirection = Quaternion.AngleAxis(spreadAngle, Vector3.up) * direction;
+
+        // Middle bullet
+        Instantiate(bulletprefab, firepoint.transform.position,
+            Quaternion.LookRotation(direction));
+
+        // Left bullet
+        Instantiate(bulletprefab, firepoint.transform.position,
+            Quaternion.LookRotation(leftDirection));
+
+        // Right bullet
+        Instantiate(bulletprefab, firepoint.transform.position,
+            Quaternion.LookRotation(rightDirection));
+
+       
+
+        canRoll = true;
+        canMove = true;
+        canAttack = true;
+    }
+    public void StopMoving()
+    {
+        canRoll = false;
+        canMove = false;
+        canAttack = false;
+    }
+       
 
 
 
