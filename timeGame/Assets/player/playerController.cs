@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
+using UnityEngine.Windows;
 
 public class player : MonoBehaviour
 {
@@ -51,6 +52,9 @@ public class player : MonoBehaviour
 
     public GameObject muzzleFlash;
     public Transform muzzlePosition;
+
+
+   
 
 
     private Vector2 playermoveAmount;
@@ -105,10 +109,19 @@ public class player : MonoBehaviour
             playermoveAmount.x, 0, playermoveAmount.y
         ).normalized;
 
+
+        
+
+        // Convert world movement into local player direction
+        Vector3 newDirection = transform.InverseTransformDirection(playerDirection);
+        Debug.Log(newDirection);
+
         Vector3 verticalMove =
             new Vector3(0f, verticalVelocity, 0f) * Time.deltaTime;
 
         animator.SetFloat("speed", playerDirection.magnitude);
+        animator.SetFloat("Velx", newDirection.x);
+        animator.SetFloat("Velz", newDirection.z);
 
         if (playerDirection.magnitude >= 0.1f && canMove)
         {
@@ -215,7 +228,7 @@ public class player : MonoBehaviour
             animator.SetTrigger("Attacking");
             
             canRoll = false;
-            canMove = false;
+            
             canAttack = false;
             //StartCoroutine(attackTime());
             
@@ -249,14 +262,13 @@ public class player : MonoBehaviour
         yield return new WaitForSeconds(0.25f);
 
         canRoll = true;
-        canMove = true;
+       
         canAttack = true;
     }
 
     private void faceCursor()
     {
-        if(!playerSprint.IsPressed())
-        {
+       
             Ray ray = playercamera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Plane groundPlane = new Plane(Vector3.up, transform.position);
 
@@ -272,18 +284,15 @@ public class player : MonoBehaviour
                 
 
             }
-            walkSpeed = 10;
-        }
-        else
-        {
-            walkSpeed = 15;
-        }
+           
+       
     }
     public void Shoot()
     {
         Vector3 direction = transform.forward;
         direction.y = 0;
         direction = direction.normalized;
+       
 
         // Calculate left and right directions
         Vector3 leftDirection = Quaternion.AngleAxis(-spreadAngle, Vector3.up) * direction;
@@ -305,13 +314,13 @@ public class player : MonoBehaviour
        
 
         canRoll = true;
-        canMove = true;
+        walkSpeed = 10;
         canAttack = true;
     }
     public void StopMoving()
     {
         canRoll = false;
-        canMove = false;
+        walkSpeed = 5;
         canAttack = false;
     }
        

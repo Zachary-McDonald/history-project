@@ -23,12 +23,12 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: 
+    animationImportWarnings: "\nClip 'Armature|ChargeShotMC' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Shoulder.L' has translation animation that will be discarded.\n\t'Shoulder.R' has translation animation that will be discarded.\n\t'Hip.L' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Heel.L' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Hip.R' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Heel.R' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Armature|GunShot' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Heel.L' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Heel.R' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Armature|IDLE' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Bone.003' has scale animation that will be discarded.\n\nClip 'Armature|IDLEwITHGUN' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Bone.003' has scale animation that will be discarded.\n\nClip 'Armature|Roll' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Bone' has translation animation that will be discarded.\n\t'Bone' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Hip.L' has translation animation that will be discarded.\n\t'Hip.L' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Hip.R' has translation animation that will be discarded.\n\t'Hip.R' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Armature|RUN' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Bone' has translation animation that will be discarded.\n\t'Hip.L' has translation animation that will be discarded.\n\t'Heel.L' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Hip.R' has translation animation that will be discarded.\n\t'Heel.R' is inbetween humanoid transforms and has rotation animation that will be discarded.\n"
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -94,7 +94,217 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton: []
+    skeleton:
+    - name: FrenchRevolutionMC 1(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Armature
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: -0.005924117, y: 4.0910974, z: -0.122280955}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 52.844387, y: 52.844387, z: 52.844387}
+    - name: Bone
+      parentName: Armature
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.7785053, y: 0.000000074820306, z: 0.000000092805095, w: 0.627638}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.001
+      parentName: Bone
+      position: {x: -0, y: 0.010051084, z: 0}
+      rotation: {x: -0.10235532, y: -0.00000023716643, z: -8.747911e-15, w: 0.99474794}
+      scale: {x: 1, y: 0.9999998, z: 0.9999998}
+    - name: Bone.002
+      parentName: Bone.001
+      position: {x: 8.109413e-18, y: 0.010217403, z: 0}
+      rotation: {x: 0.00060254533, y: -1.0745743e-14, z: -1.436598e-10, w: 0.9999998}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
+    - name: Bone.003
+      parentName: Bone.002
+      position: {x: 3.131015e-17, y: 0.008973652, z: -5.5879353e-11}
+      rotation: {x: -0.03510784, y: -1.08329364e-14, z: 0.00000000837036, w: 0.99938357}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Bone.004
+      parentName: Bone.003
+      position: {x: 8.324758e-17, y: 0.013261827, z: 2.9802322e-10}
+      rotation: {x: -0.075741515, y: 4.050414e-15, z: 0.000000018058186, w: 0.99712753}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.005
+      parentName: Bone.004
+      position: {x: 2.5372774e-16, y: 0.0071793078, z: 1.1899913e-10}
+      rotation: {x: 0.10578057, y: 5.4500632e-15, z: -0.000000025220052, w: 0.99438953}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Shoulder.L
+      parentName: Bone.003
+      position: {x: -0.0051870346, y: 0.00855203, z: 0.00036965968}
+      rotation: {x: -0.05774573, y: 0.00000004117739, z: 0.7741469, w: 0.63036656}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1}
+    - name: Arm.L
+      parentName: Shoulder.L
+      position: {x: 7.4505804e-11, y: 0.00839753, z: -5.2154064e-10}
+      rotation: {x: 0.030594217, y: 0.0003492546, z: -0.10197601, w: 0.9943162}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: ForeArm.L
+      parentName: Arm.L
+      position: {x: 0.0000000029429792, y: 0.02207802, z: -2.9802322e-10}
+      rotation: {x: 0.055367388, y: 0.000000053114483, z: 0.007810665, w: 0.99843556}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: Hand.L
+      parentName: ForeArm.L
+      position: {x: 5.9604643e-10, y: 0.024507165, z: -5.9604643e-10}
+      rotation: {x: -0.19125201, y: -0.000000008625399, z: -0.026980143, w: 0.9811701}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Cube.001
+      parentName: Hand.L
+      position: {x: -0.002646444, y: 0.012668969, z: 0.0040104496}
+      rotation: {x: 0.5593279, y: 0.5781258, z: -0.40861973, w: 0.4312225}
+      scale: {x: 0.0006075942, y: 0.0023088572, z: 0.0023185373}
+    - name: Fingers.L
+      parentName: Hand.L
+      position: {x: -0.0000000016577542, y: 0.0050243717, z: 0.000000002235174}
+      rotation: {x: 0.19734636, y: 0.0000000035689942, z: 0.027839884, w: 0.9799385}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: Thumb.L
+      parentName: Hand.L
+      position: {x: -0.0005398247, y: 0.00089766004, z: 0.00018440543}
+      rotation: {x: 0.19343449, y: 0.030074386, z: -0.03090462, w: 0.98016506}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Thumb2.L
+      parentName: Thumb.L
+      position: {x: 7.45058e-10, y: 0.0038747315, z: -5.9604643e-10}
+      rotation: {x: -0.13719337, y: -0.000000015950267, z: -0.04539916, w: 0.9895034}
+      scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    - name: Shoulder.R
+      parentName: Bone.003
+      position: {x: 0.0051870346, y: 0.00855203, z: 0.00036965724}
+      rotation: {x: -0.057745915, y: 0.000000113470975, z: -0.774147, w: 0.63036656}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Arm.R
+      parentName: Shoulder.R
+      position: {x: -6.705522e-10, y: 0.008397529, z: -8.9406965e-10}
+      rotation: {x: 0.03059422, y: -0.00034927146, z: 0.101976015, w: 0.9943162}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: ForeArm.R
+      parentName: Arm.R
+      position: {x: -0.0000000018905848, y: 0.022078022, z: -4.4703483e-10}
+      rotation: {x: 0.055367403, y: 0.000000023283055, z: -0.0078108143, w: 0.99843556}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: Hand.R
+      parentName: ForeArm.R
+      position: {x: -5.2154064e-10, y: 0.024507167, z: 5.9604643e-10}
+      rotation: {x: -0.19125201, y: 0.000000009819153, z: 0.026980137, w: 0.9811701}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Fingers.R
+      parentName: Hand.R
+      position: {x: -9.685754e-10, y: 0.005024372, z: 0.0000000010430813}
+      rotation: {x: 0.19734636, y: -0.000000011314308, z: -0.02783988, w: 0.9799385}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: Thumb.R
+      parentName: Hand.R
+      position: {x: 0.0005398221, y: 0.0008976606, z: 0.00018440426}
+      rotation: {x: 0.1934354, y: -0.030074649, z: 0.030907974, w: 0.9801648}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Thumb2.R
+      parentName: Thumb.R
+      position: {x: -0.0000000051409006, y: 0.0038747299, z: -0.0000000017881393}
+      rotation: {x: -0.13719346, y: 0.000000053207394, z: 0.045399234, w: 0.9895034}
+      scale: {x: 0.9999999, y: 1, z: 0.99999994}
+    - name: Hip.L
+      parentName: Armature
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.2537129, y: 0.2537129, z: 0.6600226, w: 0.6600225}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: Leg.L
+      parentName: Hip.L
+      position: {x: -0.0016580349, y: 0.00967567, z: -0.0027897772}
+      rotation: {x: 0.89884466, y: 0.02893427, z: 0.014038215, w: -0.43708584}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Calve.L
+      parentName: Leg.L
+      position: {x: 1.0244548e-10, y: 0.028657071, z: -4.4369472e-10}
+      rotation: {x: 0.016348165, y: 0.0005061648, z: 0.03455642, w: 0.9992689}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: Heel.L
+      parentName: Calve.L
+      position: {x: -4.757794e-12, y: 0.038330995, z: -5.9620703e-10}
+      rotation: {x: -0.03688445, y: 0.00000003995389, z: 0.4059386, w: 0.91315573}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: Foot.L
+      parentName: Heel.L
+      position: {x: 0.0000000038743018, y: 0.008610441, z: -0.0000000012107193}
+      rotation: {x: 0.01621449, y: -0.000000017740257, z: 0.35700476, w: 0.93396187}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Hip.R
+      parentName: Armature
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.2537129, y: -0.2537129, z: -0.6600226, w: 0.6600225}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: Leg.R
+      parentName: Hip.R
+      position: {x: 0.0016580349, y: 0.00967567, z: -0.0027897772}
+      rotation: {x: 0.89884466, y: -0.02893427, z: -0.014038215, w: -0.43708584}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Calve.R
+      parentName: Leg.R
+      position: {x: -1.0244548e-10, y: 0.028657071, z: -4.4369472e-10}
+      rotation: {x: 0.016348165, y: -0.0005061648, z: -0.03455642, w: 0.9992689}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: Heel.R
+      parentName: Calve.R
+      position: {x: 4.757794e-12, y: 0.038330995, z: -5.9620703e-10}
+      rotation: {x: -0.03688445, y: -0.00000003995389, z: -0.4059386, w: 0.91315573}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: Foot.R
+      parentName: Heel.R
+      position: {x: -0.0000000038743018, y: 0.008610441, z: -0.0000000012107193}
+      rotation: {x: 0.01621449, y: 0.000000017740257, z: -0.35700476, w: 0.93396187}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Circle
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: -0.35880813, y: 5.443875, z: 0.55991894}
+      rotation: {x: 0.69493425, y: -0.07684214, z: -0.15482098, w: 0.6979916}
+      scale: {x: 0.20857279, y: 0.2085728, z: 0.2085728}
+    - name: Cylinder
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: -0.41524145, y: 5.4784107, z: -0.21990259}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cylinder.001
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: -0.06697099, y: 2.78955, z: -0.0728915}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 0.9324653, y: 0.12915641, z: 0.8073269}
+    - name: Retopo_Sphere.001
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: -0.029301943, y: 4.0358067, z: -0.07925533}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
+      scale: {x: 0.27350837, y: 0.23993577, z: 0.27350837}
+    - name: Retopo_Sphere.002
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: 0.0002032537, y: 2.7025652, z: -0.013845883}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
+      scale: {x: 0.27350837, y: 0.23993577, z: 0.27350837}
+    - name: Retopo_Sphere.003
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: 0.024185676, y: 1.4869447, z: -0.103630655}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
+      scale: {x: 0.27350837, y: 0.23993577, z: 0.27350837}
+    - name: Retopo_Sphere.004
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: 0.0002032537, y: 2.56926, z: -0.013845883}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
+      scale: {x: 0.28020173, y: 0.2458075, z: 0.28020173}
+    - name: Retopo_Sphere.005
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: 0.0002032537, y: 2.2856593, z: 0.08192982}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
+      scale: {x: 0.29457045, y: 0.25841248, z: 0.29457045}
+    - name: Retopo_Sphere.006
+      parentName: FrenchRevolutionMC 1(Clone)
+      position: {x: 0.0002032537, y: 2.7025652, z: -0.013845883}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
+      scale: {x: 0.27350837, y: 0.23993577, z: 0.27350837}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -105,13 +315,13 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
